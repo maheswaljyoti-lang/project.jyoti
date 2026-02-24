@@ -1,0 +1,1383 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crave Corner - Ultimate Junk Food Paradise</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; padding: 0; }
+    body { font-family: 'Poppins', sans-serif; }
+    .font-display { font-family: 'Bebas Neue', sans-serif; }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(255, 107, 53, 0.4); }
+      50% { box-shadow: 0 0 40px rgba(255, 107, 53, 0.8); }
+    }
+    @keyframes slide-in {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce-in {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px) rotate(-5deg); }
+      75% { transform: translateX(5px) rotate(5deg); }
+    }
+    
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+    .animate-slide-in { animation: slide-in 0.6s ease-out forwards; }
+    .animate-bounce-in { animation: bounce-in 0.5s ease-out forwards; }
+    .animate-shake { animation: shake 0.5s ease-in-out; }
+    
+    .food-card:hover { transform: translateY(-10px) scale(1.02); }
+    .food-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #FF6B35 0%, #F7C948 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .hero-bg {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    }
+    
+    .category-active {
+      background: linear-gradient(135deg, #FF6B35, #F7C948);
+      color: white;
+    }
+    
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    .cart-badge {
+      animation: bounce-in 0.3s ease-out;
+    }
+    
+    .modal-overlay {
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+    }
+    
+    .toast {
+      animation: slide-in 0.3s ease-out, slide-in 0.3s ease-in reverse 2.7s forwards;
+    }
+    
+    .ribbon {
+      position: absolute;
+      top: 15px;
+      left: -35px;
+      transform: rotate(-45deg);
+      padding: 5px 40px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .star-rating { color: #F7C948; }
+    
+    input[type="range"] {
+      -webkit-appearance: none;
+      background: linear-gradient(to right, #FF6B35, #F7C948);
+      border-radius: 10px;
+      height: 8px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full bg-gray-900 text-white overflow-auto">
+  <div id="app" class="min-h-full w-full"><!-- Promo Banner -->
+   <div id="promo-banner" class="bg-gradient-to-r from-orange-500 via-red-500 to-yellow-500 py-2 px-4 text-center text-white font-medium text-sm">
+    🔥 FREE DELIVERY on orders over $25! Use code: CRAVE25 🍔
+   </div><!-- Navigation -->
+   <nav class="sticky top-0 z-50 glass-effect bg-gray-900/90 py-4 px-6">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+     <div class="flex items-center gap-3"><span class="text-4xl">🍔</span>
+      <h1 id="site-title" class="font-display text-3xl gradient-text tracking-wider">CRAVE CORNER</h1>
+     </div>
+     <div class="hidden md:flex items-center gap-8"><button onclick="scrollToSection('menu')" class="hover:text-orange-400 transition-colors font-medium">Menu</button> <button onclick="scrollToSection('deals')" class="hover:text-orange-400 transition-colors font-medium">Deals</button> <button onclick="scrollToSection('reviews')" class="hover:text-orange-400 transition-colors font-medium">Reviews</button> <button onclick="scrollToSection('locations')" class="hover:text-orange-400 transition-colors font-medium">Locations</button>
+     </div>
+     <div class="flex items-center gap-4"><button onclick="openSearch()" class="p-2 hover:bg-white/10 rounded-full transition-colors">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+       </svg></button> <button onclick="openFavorites()" class="p-2 hover:bg-white/10 rounded-full transition-colors relative">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+       </svg><span id="favorites-badge" class="hidden absolute -top-1 -right-1 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center cart-badge">0</span> </button> <button onclick="openCart()" class="p-2 hover:bg-white/10 rounded-full transition-colors relative">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+       </svg><span id="cart-badge" class="hidden absolute -top-1 -right-1 bg-orange-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center cart-badge">0</span> </button> <button onclick="toggleMobileMenu()" class="md:hidden p-2 hover:bg-white/10 rounded-full">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div>
+    </div><!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-white/10 pt-4">
+     <div class="flex flex-col gap-3"><button onclick="scrollToSection('menu')" class="text-left py-2 hover:text-orange-400">Menu</button> <button onclick="scrollToSection('deals')" class="text-left py-2 hover:text-orange-400">Deals</button> <button onclick="scrollToSection('reviews')" class="text-left py-2 hover:text-orange-400">Reviews</button> <button onclick="scrollToSection('locations')" class="text-left py-2 hover:text-orange-400">Locations</button>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section class="hero-bg relative overflow-hidden py-20 px-6">
+    <div class="absolute inset-0 overflow-hidden">
+     <div class="absolute top-10 left-10 text-8xl animate-float opacity-20">
+      🍕
+     </div>
+     <div class="absolute top-20 right-20 text-7xl animate-float opacity-20" style="animation-delay: 0.5s;">
+      🍟
+     </div>
+     <div class="absolute bottom-20 left-1/4 text-6xl animate-float opacity-20" style="animation-delay: 1s;">
+      🌭
+     </div>
+     <div class="absolute bottom-10 right-1/3 text-8xl animate-float opacity-20" style="animation-delay: 1.5s;">
+      🍩
+     </div>
+     <div class="absolute top-1/2 right-10 text-5xl animate-float opacity-20" style="animation-delay: 0.7s;">
+      🥤
+     </div>
+    </div>
+    <div class="max-w-7xl mx-auto relative z-10">
+     <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="animate-slide-in"><span class="inline-block bg-orange-500/20 text-orange-400 px-4 py-2 rounded-full text-sm font-medium mb-6"> 🔥 #1 Junk Food Destination </span>
+       <h2 id="hero-headline" class="font-display text-6xl md:text-8xl leading-none mb-6">SATISFY YOUR <span class="gradient-text">CRAVINGS</span></h2>
+       <p id="hero-subtext" class="text-gray-300 text-xl mb-8 max-w-lg">From crispy burgers to cheesy pizzas, loaded fries to sweet treats - we've got everything your taste buds desire!</p>
+       <div class="flex flex-wrap gap-4"><button onclick="scrollToSection('menu')" class="bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 px-8 py-4 rounded-full font-semibold text-lg transition-all animate-pulse-glow"> Order Now 🍔 </button> <button onclick="scrollToSection('deals')" class="border-2 border-white/30 hover:border-orange-400 hover:text-orange-400 px-8 py-4 rounded-full font-semibold text-lg transition-all"> View Deals </button>
+       </div>
+       <div class="flex items-center gap-8 mt-10">
+        <div class="text-center">
+         <div class="text-3xl font-bold gradient-text">
+          15K+
+         </div>
+         <div class="text-gray-400 text-sm">
+          Happy Customers
+         </div>
+        </div>
+        <div class="w-px h-12 bg-white/20"></div>
+        <div class="text-center">
+         <div class="text-3xl font-bold gradient-text">
+          4.9★
+         </div>
+         <div class="text-gray-400 text-sm">
+          Rating
+         </div>
+        </div>
+        <div class="w-px h-12 bg-white/20"></div>
+        <div class="text-center">
+         <div class="text-3xl font-bold gradient-text">
+          30min
+         </div>
+         <div class="text-gray-400 text-sm">
+          Avg Delivery
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="relative animate-slide-in" style="animation-delay: 0.3s;">
+       <div class="relative w-80 h-80 mx-auto">
+        <div class="absolute inset-0 bg-gradient-to-r from-orange-500 to-yellow-500 rounded-full blur-3xl opacity-30"></div>
+        <div class="relative bg-gradient-to-br from-orange-400 to-red-500 rounded-full w-full h-full flex items-center justify-center text-[150px] animate-float">
+         🍔
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Quick Stats Bar -->
+   <section class="bg-gray-800 py-6 px-6">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
+     <div class="flex items-center gap-3"><span class="text-3xl">🚀</span>
+      <div>
+       <div class="font-semibold">
+        Fast Delivery
+       </div>
+       <div class="text-gray-400 text-sm">
+        Under 30 mins
+       </div>
+      </div>
+     </div>
+     <div class="flex items-center gap-3"><span class="text-3xl">💰</span>
+      <div>
+       <div class="font-semibold">
+        Best Prices
+       </div>
+       <div class="text-gray-400 text-sm">
+        Price match guarantee
+       </div>
+      </div>
+     </div>
+     <div class="flex items-center gap-3"><span class="text-3xl">🌟</span>
+      <div>
+       <div class="font-semibold">
+        Fresh &amp; Hot
+       </div>
+       <div class="text-gray-400 text-sm">
+        Made to order
+       </div>
+      </div>
+     </div>
+     <div class="flex items-center gap-3"><span class="text-3xl">🎁</span>
+      <div>
+       <div class="font-semibold">
+        Rewards
+       </div>
+       <div class="text-gray-400 text-sm">
+        Earn points daily
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Menu Section -->
+   <section id="menu" class="py-16 px-6 bg-gray-900">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-12"><span class="text-orange-400 font-medium">OUR MENU</span>
+      <h3 class="font-display text-5xl mt-2">EXPLORE DELICIOUS FOOD</h3>
+     </div><!-- Category Filters -->
+     <div class="flex flex-wrap justify-center gap-3 mb-10"><button onclick="filterCategory('all')" class="category-btn category-active px-6 py-3 rounded-full font-medium transition-all" data-category="all"> 🍽️ All Items </button> <button onclick="filterCategory('burgers')" class="category-btn bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-full font-medium transition-all" data-category="burgers"> 🍔 Burgers </button> <button onclick="filterCategory('pizza')" class="category-btn bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-full font-medium transition-all" data-category="pizza"> 🍕 Pizza </button> <button onclick="filterCategory('fries')" class="category-btn bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-full font-medium transition-all" data-category="fries"> 🍟 Fries &amp; Sides </button> <button onclick="filterCategory('chicken')" class="category-btn bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-full font-medium transition-all" data-category="chicken"> 🍗 Chicken </button> <button onclick="filterCategory('hotdogs')" class="category-btn bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-full font-medium transition-all" data-category="hotdogs"> 🌭 Hot Dogs </button> <button onclick="filterCategory('desserts')" class="category-btn bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-full font-medium transition-all" data-category="desserts"> 🍩 Desserts </button> <button onclick="filterCategory('drinks')" class="category-btn bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-full font-medium transition-all" data-category="drinks"> 🥤 Drinks </button>
+     </div><!-- Sort & Filter Bar -->
+     <div class="flex flex-wrap items-center justify-between gap-4 mb-8 p-4 bg-gray-800 rounded-xl">
+      <div class="flex items-center gap-4"><span class="text-gray-400">Sort by:</span> <select id="sort-select" onchange="sortMenu()" class="bg-gray-700 px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"> <option value="popular">Most Popular</option> <option value="price-low">Price: Low to High</option> <option value="price-high">Price: High to Low</option> <option value="rating">Highest Rated</option> <option value="calories">Lowest Calories</option> </select>
+      </div>
+      <div class="flex items-center gap-4"><label class="flex items-center gap-2 cursor-pointer"> <input type="checkbox" id="vegetarian-filter" onchange="applyFilters()" class="w-5 h-5 rounded accent-green-500"> <span>🥬 Vegetarian</span> </label> <label class="flex items-center gap-2 cursor-pointer"> <input type="checkbox" id="spicy-filter" onchange="applyFilters()" class="w-5 h-5 rounded accent-red-500"> <span>🌶️ Spicy</span> </label>
+      </div>
+     </div><!-- Menu Grid -->
+     <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"><!-- Items populated by JS -->
+     </div><!-- Load More -->
+     <div class="text-center mt-10"><button onclick="loadMoreItems()" id="load-more-btn" class="bg-gray-800 hover:bg-gray-700 px-8 py-3 rounded-full font-medium transition-all"> Load More Items </button>
+     </div>
+    </div>
+   </section><!-- Deals Section -->
+   <section id="deals" class="py-16 px-6 bg-gradient-to-b from-gray-800 to-gray-900">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-12"><span class="text-orange-400 font-medium">HOT DEALS</span>
+      <h3 class="font-display text-5xl mt-2">TODAY'S SPECIAL OFFERS</h3>
+     </div>
+     <div class="grid md:grid-cols-3 gap-6">
+      <div class="relative bg-gradient-to-br from-red-600 to-orange-600 rounded-2xl p-6 overflow-hidden group cursor-pointer hover:scale-105 transition-transform">
+       <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16"></div><span class="text-6xl mb-4 block">🍔</span>
+       <h4 class="font-display text-3xl mb-2">BURGER COMBO</h4>
+       <p class="text-white/80 mb-4">Double Burger + Fries + Drink</p>
+       <div class="flex items-center gap-3"><span class="text-3xl font-bold">$12.99</span> <span class="text-white/60 line-through">$18.99</span> <span class="bg-yellow-400 text-black px-2 py-1 rounded text-sm font-bold">-32%</span>
+       </div><button onclick="addDealToCart('burger-combo')" class="mt-4 bg-white text-red-600 px-6 py-2 rounded-full font-semibold hover:bg-gray-100 transition-colors"> Add to Cart </button>
+      </div>
+      <div class="relative bg-gradient-to-br from-green-600 to-teal-600 rounded-2xl p-6 overflow-hidden group cursor-pointer hover:scale-105 transition-transform">
+       <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16"></div><span class="text-6xl mb-4 block">🍕</span>
+       <h4 class="font-display text-3xl mb-2">PIZZA PARTY</h4>
+       <p class="text-white/80 mb-4">Large Pizza + Garlic Bread + 2 Drinks</p>
+       <div class="flex items-center gap-3"><span class="text-3xl font-bold">$19.99</span> <span class="text-white/60 line-through">$28.99</span> <span class="bg-yellow-400 text-black px-2 py-1 rounded text-sm font-bold">-31%</span>
+       </div><button onclick="addDealToCart('pizza-party')" class="mt-4 bg-white text-green-600 px-6 py-2 rounded-full font-semibold hover:bg-gray-100 transition-colors"> Add to Cart </button>
+      </div>
+      <div class="relative bg-gradient-to-br from-purple-600 to-pink-600 rounded-2xl p-6 overflow-hidden group cursor-pointer hover:scale-105 transition-transform">
+       <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16"></div><span class="text-6xl mb-4 block">🍗</span>
+       <h4 class="font-display text-3xl mb-2">FAMILY FEAST</h4>
+       <p class="text-white/80 mb-4">12pc Chicken + 4 Sides + 4 Drinks</p>
+       <div class="flex items-center gap-3"><span class="text-3xl font-bold">$29.99</span> <span class="text-white/60 line-through">$42.99</span> <span class="bg-yellow-400 text-black px-2 py-1 rounded text-sm font-bold">-30%</span>
+       </div><button onclick="addDealToCart('family-feast')" class="mt-4 bg-white text-purple-600 px-6 py-2 rounded-full font-semibold hover:bg-gray-100 transition-colors"> Add to Cart </button>
+      </div>
+     </div><!-- Countdown Timer -->
+     <div class="mt-10 text-center">
+      <p class="text-gray-400 mb-2">Deals expire in:</p>
+      <div class="flex justify-center gap-4">
+       <div class="bg-gray-800 px-6 py-4 rounded-xl">
+        <div id="hours" class="text-3xl font-bold gradient-text">
+         12
+        </div>
+        <div class="text-gray-400 text-sm">
+         Hours
+        </div>
+       </div>
+       <div class="bg-gray-800 px-6 py-4 rounded-xl">
+        <div id="minutes" class="text-3xl font-bold gradient-text">
+         45
+        </div>
+        <div class="text-gray-400 text-sm">
+         Minutes
+        </div>
+       </div>
+       <div class="bg-gray-800 px-6 py-4 rounded-xl">
+        <div id="seconds" class="text-3xl font-bold gradient-text">
+         30
+        </div>
+        <div class="text-gray-400 text-sm">
+         Seconds
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Nutrition Calculator -->
+   <section class="py-16 px-6 bg-gray-900">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-12"><span class="text-orange-400 font-medium">NUTRITION INFO</span>
+      <h3 class="font-display text-5xl mt-2">CALORIE CALCULATOR</h3>
+      <p class="text-gray-400 mt-4">Track your intake with our calculator</p>
+     </div>
+     <div class="bg-gray-800 rounded-2xl p-8">
+      <div class="grid md:grid-cols-2 gap-8">
+       <div>
+        <h4 class="font-semibold mb-4">Select Items:</h4>
+        <div class="space-y-3 max-h-64 overflow-y-auto scrollbar-hide"><label class="flex items-center justify-between p-3 bg-gray-700 rounded-lg cursor-pointer hover:bg-gray-600"> <span>🍔 Classic Burger</span> <input type="checkbox" onchange="updateNutrition()" data-calories="450" data-protein="25" data-carbs="35" data-fat="22" class="nutrition-item w-5 h-5 accent-orange-500"> </label> <label class="flex items-center justify-between p-3 bg-gray-700 rounded-lg cursor-pointer hover:bg-gray-600"> <span>🍟 Large Fries</span> <input type="checkbox" onchange="updateNutrition()" data-calories="365" data-protein="4" data-carbs="48" data-fat="17" class="nutrition-item w-5 h-5 accent-orange-500"> </label> <label class="flex items-center justify-between p-3 bg-gray-700 rounded-lg cursor-pointer hover:bg-gray-600"> <span>🥤 Large Soda</span> <input type="checkbox" onchange="updateNutrition()" data-calories="290" data-protein="0" data-carbs="77" data-fat="0" class="nutrition-item w-5 h-5 accent-orange-500"> </label> <label class="flex items-center justify-between p-3 bg-gray-700 rounded-lg cursor-pointer hover:bg-gray-600"> <span>🍕 Slice of Pizza</span> <input type="checkbox" onchange="updateNutrition()" data-calories="285" data-protein="12" data-carbs="36" data-fat="10" class="nutrition-item w-5 h-5 accent-orange-500"> </label> <label class="flex items-center justify-between p-3 bg-gray-700 rounded-lg cursor-pointer hover:bg-gray-600"> <span>🍩 Donut</span> <input type="checkbox" onchange="updateNutrition()" data-calories="253" data-protein="4" data-carbs="26" data-fat="14" class="nutrition-item w-5 h-5 accent-orange-500"> </label> <label class="flex items-center justify-between p-3 bg-gray-700 rounded-lg cursor-pointer hover:bg-gray-600"> <span>🌭 Hot Dog</span> <input type="checkbox" onchange="updateNutrition()" data-calories="290" data-protein="11" data-carbs="24" data-fat="17" class="nutrition-item w-5 h-5 accent-orange-500"> </label>
+        </div>
+       </div>
+       <div>
+        <h4 class="font-semibold mb-4">Nutrition Summary:</h4>
+        <div class="space-y-4">
+         <div>
+          <div class="flex justify-between mb-1"><span>Calories</span> <span id="total-calories">0</span>
+          </div>
+          <div class="h-3 bg-gray-700 rounded-full overflow-hidden">
+           <div id="calories-bar" class="h-full bg-gradient-to-r from-orange-500 to-red-500 transition-all duration-500" style="width: 0%"></div>
+          </div>
+         </div>
+         <div>
+          <div class="flex justify-between mb-1"><span>Protein</span> <span id="total-protein">0g</span>
+          </div>
+          <div class="h-3 bg-gray-700 rounded-full overflow-hidden">
+           <div id="protein-bar" class="h-full bg-gradient-to-r from-green-500 to-teal-500 transition-all duration-500" style="width: 0%"></div>
+          </div>
+         </div>
+         <div>
+          <div class="flex justify-between mb-1"><span>Carbs</span> <span id="total-carbs">0g</span>
+          </div>
+          <div class="h-3 bg-gray-700 rounded-full overflow-hidden">
+           <div id="carbs-bar" class="h-full bg-gradient-to-r from-blue-500 to-purple-500 transition-all duration-500" style="width: 0%"></div>
+          </div>
+         </div>
+         <div>
+          <div class="flex justify-between mb-1"><span>Fat</span> <span id="total-fat">0g</span>
+          </div>
+          <div class="h-3 bg-gray-700 rounded-full overflow-hidden">
+           <div id="fat-bar" class="h-full bg-gradient-to-r from-yellow-500 to-orange-500 transition-all duration-500" style="width: 0%"></div>
+          </div>
+         </div>
+        </div>
+        <div class="mt-6 p-4 bg-gray-700 rounded-xl">
+         <div class="text-center"><span class="text-gray-400">Daily intake:</span> <span id="daily-percentage" class="text-2xl font-bold gradient-text ml-2">0%</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Reviews Section -->
+   <section id="reviews" class="py-16 px-6 bg-gray-800">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-12"><span class="text-orange-400 font-medium">TESTIMONIALS</span>
+      <h3 class="font-display text-5xl mt-2">WHAT CUSTOMERS SAY</h3>
+     </div>
+     <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-gray-900 p-6 rounded-2xl">
+       <div class="flex items-center gap-4 mb-4">
+        <div class="w-14 h-14 bg-gradient-to-br from-orange-400 to-red-500 rounded-full flex items-center justify-center text-2xl">
+         👨
+        </div>
+        <div>
+         <div class="font-semibold">
+          Mike Johnson
+         </div>
+         <div class="text-yellow-400">
+          ★★★★★
+         </div>
+        </div>
+       </div>
+       <p class="text-gray-300">"Best burgers in town! The meat is always fresh and juicy. Been ordering from here for 2 years now and never disappointed!"</p>
+       <div class="mt-4 text-gray-500 text-sm">
+        Ordered: Double Bacon Burger
+       </div>
+      </div>
+      <div class="bg-gray-900 p-6 rounded-2xl">
+       <div class="flex items-center gap-4 mb-4">
+        <div class="w-14 h-14 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full flex items-center justify-center text-2xl">
+         👩
+        </div>
+        <div>
+         <div class="font-semibold">
+          Sarah Williams
+         </div>
+         <div class="text-yellow-400">
+          ★★★★★
+         </div>
+        </div>
+       </div>
+       <p class="text-gray-300">"The pizza party deal is incredible value! Fed my whole family with delicious pizza and still had leftovers. Will definitely order again!"</p>
+       <div class="mt-4 text-gray-500 text-sm">
+        Ordered: Pizza Party Deal
+       </div>
+      </div>
+      <div class="bg-gray-900 p-6 rounded-2xl">
+       <div class="flex items-center gap-4 mb-4">
+        <div class="w-14 h-14 bg-gradient-to-br from-green-400 to-blue-500 rounded-full flex items-center justify-center text-2xl">
+         👨
+        </div>
+        <div>
+         <div class="font-semibold">
+          David Chen
+         </div>
+         <div class="text-yellow-400">
+          ★★★★☆
+         </div>
+        </div>
+       </div>
+       <p class="text-gray-300">"Fast delivery and food arrives hot every time. The loaded fries are absolutely addictive - they've become my weekly guilty pleasure!"</p>
+       <div class="mt-4 text-gray-500 text-sm">
+        Ordered: Loaded Bacon Fries
+       </div>
+      </div>
+     </div><!-- Review Form -->
+     <div class="mt-12 bg-gray-900 p-8 rounded-2xl max-w-2xl mx-auto">
+      <h4 class="font-display text-2xl mb-6 text-center">LEAVE A REVIEW</h4>
+      <form onsubmit="submitReview(event)" class="space-y-4">
+       <div><label class="block text-gray-400 mb-2">Your Name</label> <input type="text" id="review-name" required class="w-full bg-gray-800 px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Enter your name">
+       </div>
+       <div><label class="block text-gray-400 mb-2">Rating</label>
+        <div class="flex gap-2"><button type="button" onclick="setRating(1)" class="rating-star text-3xl text-gray-600 hover:text-yellow-400 transition-colors">★</button> <button type="button" onclick="setRating(2)" class="rating-star text-3xl text-gray-600 hover:text-yellow-400 transition-colors">★</button> <button type="button" onclick="setRating(3)" class="rating-star text-3xl text-gray-600 hover:text-yellow-400 transition-colors">★</button> <button type="button" onclick="setRating(4)" class="rating-star text-3xl text-gray-600 hover:text-yellow-400 transition-colors">★</button> <button type="button" onclick="setRating(5)" class="rating-star text-3xl text-gray-600 hover:text-yellow-400 transition-colors">★</button>
+        </div><input type="hidden" id="review-rating" value="0">
+       </div>
+       <div><label class="block text-gray-400 mb-2">Your Review</label> <textarea id="review-text" required rows="4" class="w-full bg-gray-800 px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 resize-none" placeholder="Share your experience..."></textarea>
+       </div><button type="submit" class="w-full bg-gradient-to-r from-orange-500 to-yellow-500 py-3 rounded-lg font-semibold hover:from-orange-600 hover:to-yellow-600 transition-all"> Submit Review </button>
+      </form>
+     </div>
+    </div>
+   </section><!-- Locations Section -->
+   <section id="locations" class="py-16 px-6 bg-gray-900">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-12"><span class="text-orange-400 font-medium">FIND US</span>
+      <h3 class="font-display text-5xl mt-2">OUR LOCATIONS</h3>
+     </div>
+     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-gray-800 p-6 rounded-2xl hover:bg-gray-750 transition-colors">
+       <div class="text-4xl mb-4">
+        📍
+       </div>
+       <h4 class="font-semibold text-lg mb-2">Downtown</h4>
+       <p class="text-gray-400 text-sm mb-3">123 Main Street, City Center</p>
+       <div class="text-green-400 text-sm mb-2">
+        ✓ Open Now
+       </div>
+       <div class="text-gray-500 text-sm">
+        10:00 AM - 11:00 PM
+       </div>
+      </div>
+      <div class="bg-gray-800 p-6 rounded-2xl hover:bg-gray-750 transition-colors">
+       <div class="text-4xl mb-4">
+        📍
+       </div>
+       <h4 class="font-semibold text-lg mb-2">Westside Mall</h4>
+       <p class="text-gray-400 text-sm mb-3">456 Shopping Blvd, Level 2</p>
+       <div class="text-green-400 text-sm mb-2">
+        ✓ Open Now
+       </div>
+       <div class="text-gray-500 text-sm">
+        9:00 AM - 10:00 PM
+       </div>
+      </div>
+      <div class="bg-gray-800 p-6 rounded-2xl hover:bg-gray-750 transition-colors">
+       <div class="text-4xl mb-4">
+        📍
+       </div>
+       <h4 class="font-semibold text-lg mb-2">University Area</h4>
+       <p class="text-gray-400 text-sm mb-3">789 College Ave</p>
+       <div class="text-green-400 text-sm mb-2">
+        ✓ Open Now
+       </div>
+       <div class="text-gray-500 text-sm">
+        11:00 AM - 2:00 AM
+       </div>
+      </div>
+      <div class="bg-gray-800 p-6 rounded-2xl hover:bg-gray-750 transition-colors">
+       <div class="text-4xl mb-4">
+        📍
+       </div>
+       <h4 class="font-semibold text-lg mb-2">Airport</h4>
+       <p class="text-gray-400 text-sm mb-3">Terminal 2, Gate B</p>
+       <div class="text-green-400 text-sm mb-2">
+        ✓ Open 24/7
+       </div>
+       <div class="text-gray-500 text-sm">
+        Always Open
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Newsletter Section -->
+   <section class="py-16 px-6 bg-gradient-to-r from-orange-600 to-red-600">
+    <div class="max-w-3xl mx-auto text-center">
+     <h3 class="font-display text-4xl mb-4">GET EXCLUSIVE DEALS!</h3>
+     <p class="text-white/80 mb-8">Subscribe to our newsletter and get 20% off your first order</p>
+     <form onsubmit="subscribeNewsletter(event)" class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto"><input type="email" id="newsletter-email" required placeholder="Enter your email" class="flex-1 px-6 py-4 rounded-full text-gray-900 focus:outline-none focus:ring-4 focus:ring-yellow-400"> <button type="submit" class="bg-gray-900 hover:bg-gray-800 px-8 py-4 rounded-full font-semibold transition-colors whitespace-nowrap"> Subscribe 🎉 </button>
+     </form>
+    </div>
+   </section><!-- Footer -->
+   <footer class="bg-gray-900 py-12 px-6 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto">
+     <div class="grid md:grid-cols-4 gap-8 mb-8">
+      <div>
+       <div class="flex items-center gap-2 mb-4"><span class="text-3xl">🍔</span> <span class="font-display text-2xl gradient-text">CRAVE CORNER</span>
+       </div>
+       <p class="text-gray-400">Your ultimate destination for the most delicious junk food cravings. Quality food, fast delivery!</p>
+      </div>
+      <div>
+       <h5 class="font-semibold mb-4">Quick Links</h5>
+       <ul class="space-y-2 text-gray-400">
+        <li><button onclick="scrollToSection('menu')" class="hover:text-orange-400 transition-colors">Menu</button></li>
+        <li><button onclick="scrollToSection('deals')" class="hover:text-orange-400 transition-colors">Deals</button></li>
+        <li><button onclick="scrollToSection('locations')" class="hover:text-orange-400 transition-colors">Locations</button></li>
+        <li><button onclick="openCart()" class="hover:text-orange-400 transition-colors">Cart</button></li>
+       </ul>
+      </div>
+      <div>
+       <h5 class="font-semibold mb-4">Contact</h5>
+       <ul class="space-y-2 text-gray-400">
+        <li>📞 1-800-CRAVE-IT</li>
+        <li>📧 hello@cravecorner.com</li>
+        <li>💬 Live Chat Available</li>
+       </ul>
+      </div>
+      <div>
+       <h5 class="font-semibold mb-4">Follow Us</h5>
+       <div class="flex gap-4"><button class="w-10 h-10 bg-gray-800 hover:bg-orange-500 rounded-full flex items-center justify-center transition-colors">📘</button> <button class="w-10 h-10 bg-gray-800 hover:bg-orange-500 rounded-full flex items-center justify-center transition-colors">📸</button> <button class="w-10 h-10 bg-gray-800 hover:bg-orange-500 rounded-full flex items-center justify-center transition-colors">🐦</button> <button class="w-10 h-10 bg-gray-800 hover:bg-orange-500 rounded-full flex items-center justify-center transition-colors">📺</button>
+       </div>
+      </div>
+     </div>
+     <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="text-gray-500">© 2024 Crave Corner. All rights reserved.</p>
+      <div class="flex gap-6 text-gray-500 text-sm"><button class="hover:text-white transition-colors">Privacy Policy</button> <button class="hover:text-white transition-colors">Terms of Service</button> <button class="hover:text-white transition-colors">Cookie Policy</button>
+      </div>
+     </div>
+    </div>
+   </footer>
+  </div><!-- Cart Modal -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+   <div class="modal-overlay absolute inset-0" onclick="closeCart()"></div>
+   <div class="absolute right-0 top-0 h-full w-full max-w-md bg-gray-900 shadow-2xl overflow-y-auto">
+    <div class="p-6">
+     <div class="flex items-center justify-between mb-6">
+      <h3 class="font-display text-2xl">YOUR CART</h3><button onclick="closeCart()" class="p-2 hover:bg-gray-800 rounded-full transition-colors">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+       </svg></button>
+     </div>
+     <div id="cart-items" class="space-y-4 mb-6"><!-- Cart items populated by JS -->
+     </div>
+     <div id="cart-empty" class="text-center py-12 hidden"><span class="text-6xl mb-4 block">🛒</span>
+      <p class="text-gray-400">Your cart is empty</p><button onclick="closeCart(); scrollToSection('menu')" class="mt-4 text-orange-400 hover:text-orange-300 font-medium"> Browse Menu → </button>
+     </div>
+     <div id="cart-footer" class="border-t border-gray-800 pt-6">
+      <div class="flex justify-between mb-2"><span class="text-gray-400">Subtotal</span> <span id="cart-subtotal">$0.00</span>
+      </div>
+      <div class="flex justify-between mb-2"><span class="text-gray-400">Delivery</span> <span id="cart-delivery">$3.99</span>
+      </div>
+      <div class="flex justify-between mb-6 text-xl font-semibold"><span>Total</span> <span id="cart-total" class="gradient-text">$0.00</span>
+      </div><button onclick="checkout()" id="checkout-btn" class="w-full bg-gradient-to-r from-orange-500 to-yellow-500 py-4 rounded-full font-semibold text-lg hover:from-orange-600 hover:to-yellow-600 transition-all"> Checkout → </button>
+     </div>
+    </div>
+   </div>
+  </div><!-- Favorites Modal -->
+  <div id="favorites-modal" class="fixed inset-0 z-50 hidden">
+   <div class="modal-overlay absolute inset-0" onclick="closeFavorites()"></div>
+   <div class="absolute right-0 top-0 h-full w-full max-w-md bg-gray-900 shadow-2xl overflow-y-auto">
+    <div class="p-6">
+     <div class="flex items-center justify-between mb-6">
+      <h3 class="font-display text-2xl">❤️ FAVORITES</h3><button onclick="closeFavorites()" class="p-2 hover:bg-gray-800 rounded-full transition-colors">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+       </svg></button>
+     </div>
+     <div id="favorites-list" class="space-y-4"><!-- Favorites populated by JS -->
+     </div>
+     <div id="favorites-empty" class="text-center py-12"><span class="text-6xl mb-4 block">💔</span>
+      <p class="text-gray-400">No favorites yet</p><button onclick="closeFavorites(); scrollToSection('menu')" class="mt-4 text-orange-400 hover:text-orange-300 font-medium"> Browse Menu → </button>
+     </div>
+    </div>
+   </div>
+  </div><!-- Search Modal -->
+  <div id="search-modal" class="fixed inset-0 z-50 hidden">
+   <div class="modal-overlay absolute inset-0" onclick="closeSearch()"></div>
+   <div class="absolute inset-x-4 top-20 max-w-2xl mx-auto bg-gray-900 rounded-2xl shadow-2xl overflow-hidden">
+    <div class="p-6">
+     <div class="flex items-center gap-4 mb-6">
+      <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg><input type="text" id="search-input" oninput="handleSearch()" placeholder="Search for food..." class="flex-1 bg-transparent text-xl focus:outline-none" autofocus> <button onclick="closeSearch()" class="p-2 hover:bg-gray-800 rounded-full transition-colors">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+       </svg></button>
+     </div>
+     <div id="search-results" class="max-h-96 overflow-y-auto space-y-2"><!-- Search results populated by JS -->
+     </div>
+    </div>
+   </div>
+  </div><!-- Item Detail Modal -->
+  <div id="item-modal" class="fixed inset-0 z-50 hidden">
+   <div class="modal-overlay absolute inset-0" onclick="closeItemModal()"></div>
+   <div class="absolute inset-4 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-full md:max-w-2xl bg-gray-900 rounded-2xl shadow-2xl overflow-y-auto max-h-full">
+    <div id="item-modal-content" class="p-6"><!-- Item details populated by JS -->
+    </div>
+   </div>
+  </div><!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 space-y-2"><!-- Toasts appear here -->
+  </div>
+  <script>
+    // ==================== CONFIG & DATA ====================
+    const defaultConfig = {
+      site_title: 'CRAVE CORNER',
+      hero_headline: 'SATISFY YOUR CRAVINGS',
+      hero_subtext: 'From crispy burgers to cheesy pizzas, loaded fries to sweet treats - we\'ve got everything your taste buds desire!',
+      promo_banner: '🔥 FREE DELIVERY on orders over $25! Use code: CRAVE25 🍔',
+      background_color: '#111827',
+      surface_color: '#1f2937',
+      text_color: '#ffffff',
+      primary_action_color: '#f97316',
+      secondary_action_color: '#eab308'
+    };
+    
+    let config = { ...defaultConfig };
+    let cartItems = [];
+    let favorites = [];
+    let currentRating = 0;
+    let currentCategory = 'all';
+    let displayedItems = 8;
+    
+    // Menu Data
+    const menuItems = [
+      { id: 'classic-burger', name: 'Classic Burger', category: 'burgers', price: 8.99, rating: 4.8, calories: 450, emoji: '🍔', description: 'Juicy beef patty with fresh lettuce, tomato, and our secret sauce', popular: true, vegetarian: false, spicy: false },
+      { id: 'double-bacon', name: 'Double Bacon Burger', category: 'burgers', price: 12.99, rating: 4.9, calories: 720, emoji: '🍔', description: 'Two beef patties, crispy bacon, cheese, and BBQ sauce', popular: true, vegetarian: false, spicy: false },
+      { id: 'spicy-jalapeno', name: 'Spicy Jalapeño Burger', category: 'burgers', price: 10.99, rating: 4.7, calories: 520, emoji: '🌶️', description: 'Beef patty with jalapeños, pepper jack cheese, and spicy mayo', popular: false, vegetarian: false, spicy: true },
+      { id: 'veggie-burger', name: 'Veggie Deluxe', category: 'burgers', price: 9.99, rating: 4.5, calories: 380, emoji: '🥬', description: 'Plant-based patty with avocado, sprouts, and herb aioli', popular: false, vegetarian: true, spicy: false },
+      { id: 'mushroom-swiss', name: 'Mushroom Swiss', category: 'burgers', price: 11.99, rating: 4.6, calories: 580, emoji: '🍄', description: 'Beef patty topped with sautéed mushrooms and swiss cheese', popular: false, vegetarian: false, spicy: false },
+      
+      { id: 'pepperoni-pizza', name: 'Pepperoni Pizza', category: 'pizza', price: 14.99, rating: 4.8, calories: 285, emoji: '🍕', description: 'Classic pepperoni with mozzarella on our signature crust', popular: true, vegetarian: false, spicy: false },
+      { id: 'meat-lovers', name: 'Meat Lovers Pizza', category: 'pizza', price: 17.99, rating: 4.9, calories: 350, emoji: '🍕', description: 'Pepperoni, sausage, bacon, ham, and ground beef', popular: true, vegetarian: false, spicy: false },
+      { id: 'veggie-supreme', name: 'Veggie Supreme', category: 'pizza', price: 15.99, rating: 4.5, calories: 240, emoji: '🥗', description: 'Bell peppers, mushrooms, olives, onions, and tomatoes', popular: false, vegetarian: true, spicy: false },
+      { id: 'buffalo-chicken', name: 'Buffalo Chicken Pizza', category: 'pizza', price: 16.99, rating: 4.7, calories: 320, emoji: '🔥', description: 'Spicy buffalo chicken with ranch and blue cheese', popular: false, vegetarian: false, spicy: true },
+      
+      { id: 'classic-fries', name: 'Classic Fries', category: 'fries', price: 3.99, rating: 4.6, calories: 365, emoji: '🍟', description: 'Crispy golden fries with sea salt', popular: true, vegetarian: true, spicy: false },
+      { id: 'loaded-fries', name: 'Loaded Bacon Fries', category: 'fries', price: 7.99, rating: 4.8, calories: 580, emoji: '🥓', description: 'Fries loaded with bacon, cheese, and sour cream', popular: true, vegetarian: false, spicy: false },
+      { id: 'curly-fries', name: 'Seasoned Curly Fries', category: 'fries', price: 4.99, rating: 4.7, calories: 400, emoji: '🌀', description: 'Spiral-cut fries with our special seasoning blend', popular: false, vegetarian: true, spicy: false },
+      { id: 'cheese-fries', name: 'Nacho Cheese Fries', category: 'fries', price: 5.99, rating: 4.5, calories: 480, emoji: '🧀', description: 'Fries smothered in warm nacho cheese sauce', popular: false, vegetarian: true, spicy: false },
+      { id: 'onion-rings', name: 'Crispy Onion Rings', category: 'fries', price: 4.99, rating: 4.6, calories: 350, emoji: '🧅', description: 'Beer-battered onion rings with dipping sauce', popular: false, vegetarian: true, spicy: false },
+      
+      { id: 'fried-chicken', name: 'Crispy Fried Chicken', category: 'chicken', price: 9.99, rating: 4.8, calories: 420, emoji: '🍗', description: '3-piece crispy fried chicken with choice of side', popular: true, vegetarian: false, spicy: false },
+      { id: 'chicken-tenders', name: 'Chicken Tenders', category: 'chicken', price: 8.99, rating: 4.7, calories: 380, emoji: '🍗', description: '5 crispy chicken tenders with honey mustard', popular: true, vegetarian: false, spicy: false },
+      { id: 'spicy-wings', name: 'Buffalo Wings', category: 'chicken', price: 11.99, rating: 4.9, calories: 450, emoji: '🔥', description: '10 wings tossed in spicy buffalo sauce', popular: true, vegetarian: false, spicy: true },
+      { id: 'nuggets', name: 'Chicken Nuggets', category: 'chicken', price: 6.99, rating: 4.5, calories: 290, emoji: '🐔', description: '10-piece chicken nuggets with dipping sauces', popular: false, vegetarian: false, spicy: false },
+      
+      { id: 'classic-hotdog', name: 'Classic Hot Dog', category: 'hotdogs', price: 4.99, rating: 4.5, calories: 290, emoji: '🌭', description: 'All-beef hot dog with mustard and relish', popular: true, vegetarian: false, spicy: false },
+      { id: 'chili-dog', name: 'Chili Cheese Dog', category: 'hotdogs', price: 6.99, rating: 4.7, calories: 420, emoji: '🌶️', description: 'Hot dog topped with chili and melted cheese', popular: false, vegetarian: false, spicy: true },
+      { id: 'chicago-dog', name: 'Chicago Style Dog', category: 'hotdogs', price: 5.99, rating: 4.6, calories: 320, emoji: '🌭', description: 'Loaded with onions, tomato, pickle, and sport peppers', popular: false, vegetarian: false, spicy: false },
+      
+      { id: 'chocolate-shake', name: 'Chocolate Milkshake', category: 'desserts', price: 5.99, rating: 4.8, calories: 520, emoji: '🥤', description: 'Rich and creamy chocolate milkshake', popular: true, vegetarian: true, spicy: false },
+      { id: 'ice-cream', name: 'Ice Cream Sundae', category: 'desserts', price: 4.99, rating: 4.7, calories: 380, emoji: '🍨', description: 'Vanilla ice cream with hot fudge and whipped cream', popular: false, vegetarian: true, spicy: false },
+      { id: 'donut', name: 'Glazed Donuts', category: 'desserts', price: 3.99, rating: 4.6, calories: 253, emoji: '🍩', description: 'Fresh glazed donuts (3 pieces)', popular: false, vegetarian: true, spicy: false },
+      { id: 'brownie', name: 'Fudge Brownie', category: 'desserts', price: 3.99, rating: 4.8, calories: 340, emoji: '🍫', description: 'Warm chocolate brownie with walnuts', popular: false, vegetarian: true, spicy: false },
+      { id: 'apple-pie', name: 'Apple Pie', category: 'desserts', price: 4.99, rating: 4.5, calories: 290, emoji: '🥧', description: 'Warm apple pie with cinnamon', popular: false, vegetarian: true, spicy: false },
+      
+      { id: 'cola', name: 'Cola', category: 'drinks', price: 2.49, rating: 4.5, calories: 150, emoji: '🥤', description: 'Ice-cold cola', popular: true, vegetarian: true, spicy: false },
+      { id: 'lemonade', name: 'Fresh Lemonade', category: 'drinks', price: 3.49, rating: 4.7, calories: 120, emoji: '🍋', description: 'Freshly squeezed lemonade', popular: false, vegetarian: true, spicy: false },
+      { id: 'iced-tea', name: 'Iced Tea', category: 'drinks', price: 2.99, rating: 4.4, calories: 90, emoji: '🧊', description: 'Sweet or unsweet iced tea', popular: false, vegetarian: true, spicy: false },
+      { id: 'coffee', name: 'Iced Coffee', category: 'drinks', price: 3.99, rating: 4.6, calories: 80, emoji: '☕', description: 'Cold brewed iced coffee', popular: false, vegetarian: true, spicy: false }
+    ];
+    
+    // Deals Data
+    const deals = {
+      'burger-combo': { name: 'Burger Combo', items: ['double-bacon', 'classic-fries', 'cola'], price: 12.99 },
+      'pizza-party': { name: 'Pizza Party Deal', items: ['meat-lovers', 'onion-rings', 'cola', 'cola'], price: 19.99 },
+      'family-feast': { name: 'Family Feast', items: ['fried-chicken', 'fried-chicken', 'fried-chicken', 'fried-chicken', 'classic-fries', 'classic-fries', 'cola', 'cola', 'cola', 'cola'], price: 29.99 }
+    };
+    
+    // ==================== SDK INITIALIZATION ====================
+    async function initApp() {
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (newConfig) => {
+            config = { ...config, ...newConfig };
+            applyConfig();
+          },
+          mapToCapabilities: (cfg) => ({
+            recolorables: [
+              { get: () => cfg.background_color || defaultConfig.background_color, set: (v) => window.elementSdk.setConfig({ background_color: v }) },
+              { get: () => cfg.surface_color || defaultConfig.surface_color, set: (v) => window.elementSdk.setConfig({ surface_color: v }) },
+              { get: () => cfg.text_color || defaultConfig.text_color, set: (v) => window.elementSdk.setConfig({ text_color: v }) },
+              { get: () => cfg.primary_action_color || defaultConfig.primary_action_color, set: (v) => window.elementSdk.setConfig({ primary_action_color: v }) },
+              { get: () => cfg.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => window.elementSdk.setConfig({ secondary_action_color: v }) }
+            ],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (cfg) => new Map([
+            ['site_title', cfg.site_title || defaultConfig.site_title],
+            ['hero_headline', cfg.hero_headline || defaultConfig.hero_headline],
+            ['hero_subtext', cfg.hero_subtext || defaultConfig.hero_subtext],
+            ['promo_banner', cfg.promo_banner || defaultConfig.promo_banner]
+          ])
+        });
+        config = { ...defaultConfig, ...window.elementSdk.config };
+      }
+      
+      // Initialize Data SDK
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init({
+          onDataChanged: (data) => {
+            cartItems = data.filter(d => d.type === 'cart');
+            favorites = data.filter(d => d.type === 'favorite');
+            updateCartUI();
+            updateFavoritesUI();
+          }
+        });
+        if (!result.isOk) {
+          console.error('Failed to initialize data SDK');
+        }
+      }
+      
+      applyConfig();
+      renderMenu();
+      startCountdown();
+    }
+    
+    function applyConfig() {
+      document.getElementById('site-title').textContent = config.site_title || defaultConfig.site_title;
+      document.getElementById('hero-headline').innerHTML = `${config.hero_headline || defaultConfig.hero_headline} <span class="gradient-text">CRAVINGS</span>`;
+      document.getElementById('hero-subtext').textContent = config.hero_subtext || defaultConfig.hero_subtext;
+      document.getElementById('promo-banner').textContent = config.promo_banner || defaultConfig.promo_banner;
+      
+      document.body.style.backgroundColor = config.background_color || defaultConfig.background_color;
+      document.body.style.color = config.text_color || defaultConfig.text_color;
+    }
+    
+    // ==================== MENU FUNCTIONS ====================
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      let items = [...menuItems];
+      
+      // Apply category filter
+      if (currentCategory !== 'all') {
+        items = items.filter(item => item.category === currentCategory);
+      }
+      
+      // Apply vegetarian filter
+      if (document.getElementById('vegetarian-filter')?.checked) {
+        items = items.filter(item => item.vegetarian);
+      }
+      
+      // Apply spicy filter
+      if (document.getElementById('spicy-filter')?.checked) {
+        items = items.filter(item => item.spicy);
+      }
+      
+      // Apply sort
+      const sortValue = document.getElementById('sort-select')?.value || 'popular';
+      switch (sortValue) {
+        case 'popular': items.sort((a, b) => (b.popular ? 1 : 0) - (a.popular ? 1 : 0)); break;
+        case 'price-low': items.sort((a, b) => a.price - b.price); break;
+        case 'price-high': items.sort((a, b) => b.price - a.price); break;
+        case 'rating': items.sort((a, b) => b.rating - a.rating); break;
+        case 'calories': items.sort((a, b) => a.calories - b.calories); break;
+      }
+      
+      // Limit items
+      const displayItems = items.slice(0, displayedItems);
+      
+      grid.innerHTML = displayItems.map((item, index) => `
+        <div class="food-card bg-gray-800 rounded-2xl overflow-hidden cursor-pointer animate-slide-in relative" 
+             style="animation-delay: ${index * 0.05}s" 
+             onclick="openItemModal('${item.id}')">
+          ${item.popular ? '<div class="ribbon bg-orange-500 text-white">POPULAR</div>' : ''}
+          <div class="h-40 bg-gradient-to-br from-gray-700 to-gray-800 flex items-center justify-center text-7xl relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-900/50 to-transparent"></div>
+            <span class="relative z-10">${item.emoji}</span>
+          </div>
+          <div class="p-4">
+            <div class="flex items-start justify-between mb-2">
+              <h4 class="font-semibold">${item.name}</h4>
+              <button onclick="event.stopPropagation(); toggleFavorite('${item.id}')" class="text-xl hover:scale-110 transition-transform ${isFavorite(item.id) ? 'text-red-500' : 'text-gray-500'}">
+                ${isFavorite(item.id) ? '❤️' : '🤍'}
+              </button>
+            </div>
+            <p class="text-gray-400 text-sm mb-3 line-clamp-2">${item.description}</p>
+            <div class="flex items-center gap-2 mb-3 text-sm">
+              <span class="text-yellow-400">★ ${item.rating}</span>
+              <span class="text-gray-500">•</span>
+              <span class="text-gray-400">${item.calories} cal</span>
+              ${item.spicy ? '<span class="text-red-400">🌶️</span>' : ''}
+              ${item.vegetarian ? '<span class="text-green-400">🥬</span>' : ''}
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-xl font-bold gradient-text">$${item.price.toFixed(2)}</span>
+              <button onclick="event.stopPropagation(); addToCart('${item.id}')" class="bg-orange-500 hover:bg-orange-600 px-4 py-2 rounded-full text-sm font-medium transition-colors">
+                Add +
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      
+      // Show/hide load more button
+      const loadMoreBtn = document.getElementById('load-more-btn');
+      if (loadMoreBtn) {
+        loadMoreBtn.style.display = displayedItems >= items.length ? 'none' : 'inline-block';
+      }
+    }
+    
+    function filterCategory(category) {
+      currentCategory = category;
+      displayedItems = 8;
+      
+      document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.classList.remove('category-active');
+        btn.classList.add('bg-gray-800');
+      });
+      
+      const activeBtn = document.querySelector(`[data-category="${category}"]`);
+      if (activeBtn) {
+        activeBtn.classList.add('category-active');
+        activeBtn.classList.remove('bg-gray-800');
+      }
+      
+      renderMenu();
+    }
+    
+    function sortMenu() {
+      renderMenu();
+    }
+    
+    function applyFilters() {
+      renderMenu();
+    }
+    
+    function loadMoreItems() {
+      displayedItems += 8;
+      renderMenu();
+    }
+    
+    // ==================== CART FUNCTIONS ====================
+    async function addToCart(itemId) {
+      if (!window.dataSdk) {
+        showToast('Cart unavailable', 'error');
+        return;
+      }
+      
+      if (cartItems.length >= 999) {
+        showToast('Cart is full!', 'error');
+        return;
+      }
+      
+      const result = await window.dataSdk.create({
+        type: 'cart',
+        item_id: itemId,
+        quantity: 1,
+        notes: '',
+        created_at: new Date().toISOString()
+      });
+      
+      if (result.isOk) {
+        showToast('Added to cart!', 'success');
+        const btn = document.querySelector(`[onclick*="addToCart('${itemId}')"]`);
+        if (btn) {
+          btn.classList.add('animate-shake');
+          setTimeout(() => btn.classList.remove('animate-shake'), 500);
+        }
+      } else {
+        showToast('Failed to add to cart', 'error');
+      }
+    }
+    
+    async function addDealToCart(dealId) {
+      if (!window.dataSdk) {
+        showToast('Cart unavailable', 'error');
+        return;
+      }
+      
+      const deal = deals[dealId];
+      if (!deal) return;
+      
+      const result = await window.dataSdk.create({
+        type: 'cart',
+        item_id: dealId,
+        quantity: 1,
+        notes: 'DEAL',
+        created_at: new Date().toISOString()
+      });
+      
+      if (result.isOk) {
+        showToast(`${deal.name} added!`, 'success');
+      } else {
+        showToast('Failed to add deal', 'error');
+      }
+    }
+    
+    async function updateCartQuantity(backendId, delta) {
+      const cartItem = cartItems.find(c => c.__backendId === backendId);
+      if (!cartItem) return;
+      
+      const newQty = (cartItem.quantity || 1) + delta;
+      
+      if (newQty <= 0) {
+        await removeFromCart(backendId);
+        return;
+      }
+      
+      const result = await window.dataSdk.update({
+        ...cartItem,
+        quantity: newQty
+      });
+      
+      if (!result.isOk) {
+        showToast('Failed to update quantity', 'error');
+      }
+    }
+    
+    async function removeFromCart(backendId) {
+      const cartItem = cartItems.find(c => c.__backendId === backendId);
+      if (!cartItem) return;
+      
+      const result = await window.dataSdk.delete(cartItem);
+      if (result.isOk) {
+        showToast('Item removed', 'info');
+      } else {
+        showToast('Failed to remove item', 'error');
+      }
+    }
+    
+    function updateCartUI() {
+      const badge = document.getElementById('cart-badge');
+      const itemsContainer = document.getElementById('cart-items');
+      const emptyMessage = document.getElementById('cart-empty');
+      const footer = document.getElementById('cart-footer');
+      
+      const totalItems = cartItems.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      
+      if (totalItems > 0) {
+        badge.textContent = totalItems;
+        badge.classList.remove('hidden');
+        badge.classList.add('flex');
+        emptyMessage.classList.add('hidden');
+        footer.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+        badge.classList.remove('flex');
+        emptyMessage.classList.remove('hidden');
+        footer.classList.add('hidden');
+      }
+      
+      let subtotal = 0;
+      
+      itemsContainer.innerHTML = cartItems.map(cartItem => {
+        const isDeal = cartItem.notes === 'DEAL';
+        let item, price;
+        
+        if (isDeal && deals[cartItem.item_id]) {
+          const deal = deals[cartItem.item_id];
+          item = { name: deal.name, emoji: '🎁' };
+          price = deal.price;
+        } else {
+          item = menuItems.find(m => m.id === cartItem.item_id);
+          price = item ? item.price : 0;
+        }
+        
+        if (!item) return '';
+        
+        const qty = cartItem.quantity || 1;
+        subtotal += price * qty;
+        
+        return `
+          <div class="flex items-center gap-4 p-3 bg-gray-800 rounded-xl">
+            <div class="w-14 h-14 bg-gray-700 rounded-lg flex items-center justify-center text-3xl">
+              ${item.emoji}
+            </div>
+            <div class="flex-1">
+              <div class="font-medium">${item.name}</div>
+              <div class="text-orange-400 font-semibold">$${price.toFixed(2)}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="updateCartQuantity('${cartItem.__backendId}', -1)" class="w-8 h-8 bg-gray-700 hover:bg-gray-600 rounded-full flex items-center justify-center">-</button>
+              <span class="w-8 text-center">${qty}</span>
+              <button onclick="updateCartQuantity('${cartItem.__backendId}', 1)" class="w-8 h-8 bg-gray-700 hover:bg-gray-600 rounded-full flex items-center justify-center">+</button>
+            </div>
+            <button onclick="removeFromCart('${cartItem.__backendId}')" class="p-2 text-red-400 hover:text-red-300">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+              </svg>
+            </button>
+          </div>
+        `;
+      }).join('');
+      
+      const delivery = subtotal > 0 ? (subtotal >= 25 ? 0 : 3.99) : 0;
+      document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('cart-delivery').textContent = delivery === 0 ? 'FREE' : `$${delivery.toFixed(2)}`;
+      document.getElementById('cart-total').textContent = `$${(subtotal + delivery).toFixed(2)}`;
+    }
+    
+    function openCart() {
+      document.getElementById('cart-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeCart() {
+      document.getElementById('cart-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    
+    function checkout() {
+      if (cartItems.length === 0) {
+        showToast('Your cart is empty!', 'error');
+        return;
+      }
+      showToast('Order placed! Thank you! 🎉', 'success');
+      // In a real app, this would process the order
+    }
+    
+    // ==================== FAVORITES FUNCTIONS ====================
+    function isFavorite(itemId) {
+      return favorites.some(f => f.item_id === itemId);
+    }
+    
+    async function toggleFavorite(itemId) {
+      if (!window.dataSdk) return;
+      
+      const existing = favorites.find(f => f.item_id === itemId);
+      
+      if (existing) {
+        const result = await window.dataSdk.delete(existing);
+        if (result.isOk) {
+          showToast('Removed from favorites', 'info');
+        }
+      } else {
+        if (favorites.length >= 999) {
+          showToast('Favorites list is full!', 'error');
+          return;
+        }
+        const result = await window.dataSdk.create({
+          type: 'favorite',
+          item_id: itemId,
+          quantity: 0,
+          notes: '',
+          created_at: new Date().toISOString()
+        });
+        if (result.isOk) {
+          showToast('Added to favorites! ❤️', 'success');
+        }
+      }
+      renderMenu();
+    }
+    
+    function updateFavoritesUI() {
+      const badge = document.getElementById('favorites-badge');
+      const list = document.getElementById('favorites-list');
+      const empty = document.getElementById('favorites-empty');
+      
+      if (favorites.length > 0) {
+        badge.textContent = favorites.length;
+        badge.classList.remove('hidden');
+        badge.classList.add('flex');
+        empty.classList.add('hidden');
+        list.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+        badge.classList.remove('flex');
+        empty.classList.remove('hidden');
+        list.classList.add('hidden');
+      }
+      
+      list.innerHTML = favorites.map(fav => {
+        const item = menuItems.find(m => m.id === fav.item_id);
+        if (!item) return '';
+        
+        return `
+          <div class="flex items-center gap-4 p-3 bg-gray-800 rounded-xl">
+            <div class="w-14 h-14 bg-gray-700 rounded-lg flex items-center justify-center text-3xl">
+              ${item.emoji}
+            </div>
+            <div class="flex-1">
+              <div class="font-medium">${item.name}</div>
+              <div class="text-orange-400 font-semibold">$${item.price.toFixed(2)}</div>
+            </div>
+            <button onclick="addToCart('${item.id}')" class="bg-orange-500 hover:bg-orange-600 px-4 py-2 rounded-full text-sm font-medium">
+              Add
+            </button>
+            <button onclick="toggleFavorite('${item.id}')" class="p-2 text-red-400 hover:text-red-300">
+              ❤️
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function openFavorites() {
+      document.getElementById('favorites-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeFavorites() {
+      document.getElementById('favorites-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    
+    // ==================== SEARCH FUNCTIONS ====================
+    function openSearch() {
+      document.getElementById('search-modal').classList.remove('hidden');
+      document.getElementById('search-input').focus();
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeSearch() {
+      document.getElementById('search-modal').classList.add('hidden');
+      document.getElementById('search-input').value = '';
+      document.getElementById('search-results').innerHTML = '';
+      document.body.style.overflow = '';
+    }
+    
+    function handleSearch() {
+      const query = document.getElementById('search-input').value.toLowerCase().trim();
+      const results = document.getElementById('search-results');
+      
+      if (query.length < 2) {
+        results.innerHTML = '<p class="text-gray-400 text-center py-4">Type at least 2 characters to search...</p>';
+        return;
+      }
+      
+      const matches = menuItems.filter(item => 
+        item.name.toLowerCase().includes(query) || 
+        item.description.toLowerCase().includes(query) ||
+        item.category.toLowerCase().includes(query)
+      );
+      
+      if (matches.length === 0) {
+        results.innerHTML = '<p class="text-gray-400 text-center py-4">No items found</p>';
+        return;
+      }
+      
+      results.innerHTML = matches.map(item => `
+        <button onclick="closeSearch(); openItemModal('${item.id}')" class="w-full flex items-center gap-4 p-3 hover:bg-gray-800 rounded-lg transition-colors text-left">
+          <span class="text-3xl">${item.emoji}</span>
+          <div class="flex-1">
+            <div class="font-medium">${item.name}</div>
+            <div class="text-gray-400 text-sm">${item.category} • $${item.price.toFixed(2)}</div>
+          </div>
+        </button>
+      `).join('');
+    }
+    
+    // ==================== ITEM MODAL ====================
+    function openItemModal(itemId) {
+      const item = menuItems.find(m => m.id === itemId);
+      if (!item) return;
+      
+      const content = document.getElementById('item-modal-content');
+      content.innerHTML = `
+        <button onclick="closeItemModal()" class="absolute top-4 right-4 p-2 hover:bg-gray-800 rounded-full transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+        
+        <div class="h-48 bg-gradient-to-br from-gray-700 to-gray-800 rounded-xl flex items-center justify-center text-9xl mb-6">
+          ${item.emoji}
+        </div>
+        
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <h3 class="font-display text-3xl">${item.name}</h3>
+            <div class="flex items-center gap-3 mt-2">
+              <span class="text-yellow-400 text-lg">★ ${item.rating}</span>
+              <span class="text-gray-500">•</span>
+              <span class="text-gray-400">${item.calories} calories</span>
+              ${item.vegetarian ? '<span class="bg-green-500/20 text-green-400 px-2 py-1 rounded text-sm">Vegetarian</span>' : ''}
+              ${item.spicy ? '<span class="bg-red-500/20 text-red-400 px-2 py-1 rounded text-sm">Spicy 🌶️</span>' : ''}
+            </div>
+          </div>
+          <button onclick="toggleFavorite('${item.id}')" class="text-3xl hover:scale-110 transition-transform">
+            ${isFavorite(item.id) ? '❤️' : '🤍'}
+          </button>
+        </div>
+        
+        <p class="text-gray-300 text-lg mb-6">${item.description}</p>
+        
+        <div class="bg-gray-800 p-4 rounded-xl mb-6">
+          <h4 class="font-semibold mb-3">Nutrition Facts</h4>
+          <div class="grid grid-cols-4 gap-4 text-center">
+            <div>
+              <div class="text-2xl font-bold gradient-text">${item.calories}</div>
+              <div class="text-gray-400 text-sm">Calories</div>
+            </div>
+            <div>
+              <div class="text-2xl font-bold text-green-400">${Math.round(item.calories * 0.15)}g</div>
+              <div class="text-gray-400 text-sm">Protein</div>
+            </div>
+            <div>
+              <div class="text-2xl font-bold text-blue-400">${Math.round(item.calories * 0.4)}g</div>
+              <div class="text-gray-400 text-sm">Carbs</div>
+            </div>
+            <div>
+              <div class="text-2xl font-bold text-yellow-400">${Math.round(item.calories * 0.1)}g</div>
+              <div class="text-gray-400 text-sm">Fat</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="flex items-center justify-between">
+          <div class="text-3xl font-bold gradient-text">$${item.price.toFixed(2)}</div>
+          <button onclick="addToCart('${item.id}'); closeItemModal();" class="bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 px-8 py-3 rounded-full font-semibold text-lg transition-all">
+            Add to Cart 🛒
+          </button>
+        </div>
+      `;
+      
+      document.getElementById('item-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeItemModal() {
+      document.getElementById('item-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    
+    // ==================== UTILITY FUNCTIONS ====================
+    function scrollToSection(sectionId) {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      toggleMobileMenu(true);
+    }
+    
+    function toggleMobileMenu(forceClose = false) {
+      const menu = document.getElementById('mobile-menu');
+      if (forceClose) {
+        menu.classList.add('hidden');
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+    
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      
+      const colors = {
+        success: 'bg-green-500',
+        error: 'bg-red-500',
+        info: 'bg-blue-500'
+      };
+      
+      toast.className = `toast ${colors[type]} px-6 py-3 rounded-lg shadow-lg font-medium flex items-center gap-2`;
+      toast.innerHTML = `
+        <span>${type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ'}</span>
+        <span>${message}</span>
+      `;
+      
+      container.appendChild(toast);
+      
+      setTimeout(() => toast.remove(), 3000);
+    }
+    
+    function setRating(rating) {
+      currentRating = rating;
+      document.getElementById('review-rating').value = rating;
+      document.querySelectorAll('.rating-star').forEach((star, index) => {
+        star.classList.toggle('text-yellow-400', index < rating);
+        star.classList.toggle('text-gray-600', index >= rating);
+      });
+    }
+    
+    function submitReview(event) {
+      event.preventDefault();
+      const name = document.getElementById('review-name').value;
+      const rating = document.getElementById('review-rating').value;
+      const text = document.getElementById('review-text').value;
+      
+      if (rating === '0') {
+        showToast('Please select a rating', 'error');
+        return;
+      }
+      
+      showToast('Thank you for your review! ⭐', 'success');
+      event.target.reset();
+      setRating(0);
+    }
+    
+    function subscribeNewsletter(event) {
+      event.preventDefault();
+      const email = document.getElementById('newsletter-email').value;
+      showToast('Welcome! Check your email for 20% off! 🎉', 'success');
+      event.target.reset();
+    }
+    
+    function updateNutrition() {
+      const items = document.querySelectorAll('.nutrition-item:checked');
+      let totalCalories = 0, totalProtein = 0, totalCarbs = 0, totalFat = 0;
+      
+      items.forEach(item => {
+        totalCalories += parseInt(item.dataset.calories) || 0;
+        totalProtein += parseInt(item.dataset.protein) || 0;
+        totalCarbs += parseInt(item.dataset.carbs) || 0;
+        totalFat += parseInt(item.dataset.fat) || 0;
+      });
+      
+      document.getElementById('total-calories').textContent = totalCalories;
+      document.getElementById('total-protein').textContent = `${totalProtein}g`;
+      document.getElementById('total-carbs').textContent = `${totalCarbs}g`;
+      document.getElementById('total-fat').textContent = `${totalFat}g`;
+      
+      document.getElementById('calories-bar').style.width = `${Math.min((totalCalories / 2000) * 100, 100)}%`;
+      document.getElementById('protein-bar').style.width = `${Math.min((totalProtein / 50) * 100, 100)}%`;
+      document.getElementById('carbs-bar').style.width = `${Math.min((totalCarbs / 300) * 100, 100)}%`;
+      document.getElementById('fat-bar').style.width = `${Math.min((totalFat / 65) * 100, 100)}%`;
+      
+      const dailyPercentage = Math.round((totalCalories / 2000) * 100);
+      document.getElementById('daily-percentage').textContent = `${dailyPercentage}%`;
+    }
+    
+    function startCountdown() {
+      const endTime = new Date();
+      endTime.setHours(endTime.getHours() + 12);
+      endTime.setMinutes(endTime.getMinutes() + 45);
+      endTime.setSeconds(endTime.getSeconds() + 30);
+      
+      function updateTimer() {
+        const now = new Date();
+        const diff = endTime - now;
+        
+        if (diff <= 0) {
+          endTime.setDate(endTime.getDate() + 1);
+          return;
+        }
+        
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+        
+        document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+        document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+        document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+      }
+      
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    }
+    
+    // Initialize on load
+    initApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d2c4c2ec1475959',t:'MTc3MTkwODE2MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
